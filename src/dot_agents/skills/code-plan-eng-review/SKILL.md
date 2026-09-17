@@ -17,22 +17,14 @@ issue at a time. If no issues exist in a section, say so and continue.
 ## Brainstorming Design Docs
 
 For the current workflow, `brainstorming` runs before this skill and should
-write `docs/plans/YYYY-MM-DD-<topic>-design.md` with an
-`## Engineering Review Handoff` section.
+write `docs/plans/YYYY-MM-DD-<topic>-design.md` using its section-selection
+guide.
 
-Use that handoff as the review entry point. It should name:
-
-- Questions for `code-plan-eng-review`
-- Known tradeoffs and alternatives rejected during brainstorming
-- Files, modules, commands, schemas, routes, or jobs likely to change
-- Existing code or flows that should be reused
-- Not-in-scope boundaries accepted during brainstorming
-- Expected validation commands and manual checks
-- Risk areas for architecture, tests, performance, failure modes, security, and
-  rollout
-
-If the handoff is missing or thin, flag that as a review input gap before
-continuing.
+Use the whole document as the review input. Start with Open Issues, Resolved
+Issues, and Alternatives Considered when present, then inspect the relevant
+design sections and repository context. Do not require a fixed section or flag
+an omitted section merely because it is absent. Flag a review input gap only
+when information material to this specific design is missing.
 
 ## Generated Spec Plans
 
