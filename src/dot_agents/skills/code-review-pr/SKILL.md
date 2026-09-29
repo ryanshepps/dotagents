@@ -90,6 +90,8 @@ List findings in severity order:
 | **P2** | Moderate concern | Should fix soon |
 | **Nice-to-have** | Minor improvement | Optional |
 
+For each finding, recommend **This PR** or **Follow-up PR**. Use a follow-up PR when the issue is real, independently shippable, and deferring it leaves this PR correct, safe, and compatible. Keep regressions introduced by this diff and work required for its stated goal in this PR. If that work makes the diff too large, recommend splitting the PR. Severity and PR placement are separate judgments.
+
 ### Finding Structure
 
 For each issue, include:
@@ -110,6 +112,9 @@ Impact on users, system, or maintainability
 
 **Concrete fix:**
 Specific refactor, code change, or test to add
+
+**PR placement:**
+This PR / Follow-up PR, with a brief reason
 ```
 
 ### Release Readiness Verdict
@@ -129,10 +134,8 @@ End every review with:
 
 ## Prioritized Fix Plan
 
-1. [P0] First thing to fix
-2. [P0] Second thing to fix
-3. [P1] Third thing to fix
-...
+1. This PR: [P0] First thing to fix
+2. Follow-up PR: [P2] Independent improvement
 ```
 
 ---
@@ -194,6 +197,9 @@ Add rate limiting middleware:
 - Add exponential backoff after failures
 - Log failed attempts for security monitoring
 
+**PR placement:**
+This PR; the new endpoint must resist password guessing.
+
 ### [P1] JWT tokens never expire
 
 **What's wrong:**
@@ -210,6 +216,9 @@ Stolen tokens remain valid forever, creating persistent security risk.
 Add expiration: `jwt.sign(payload, secret, { expiresIn: '15m' })`
 Implement refresh token flow for longer sessions.
 
+**PR placement:**
+This PR; token expiry is required for safe authentication.
+
 ## Release Readiness
 
 **Verdict:** NOT READY
@@ -222,10 +231,10 @@ Implement refresh token flow for longer sessions.
 
 ## Prioritized Fix Plan
 
-1. [P0] Add rate limiting to login endpoint
-2. [P1] Implement JWT expiration
-3. [Nice] Add structured logging
-4. [Nice] Add request ID tracing
+1. This PR: [P0] Add rate limiting to login endpoint
+2. This PR: [P1] Implement JWT expiration
+3. Follow-up PR: [Nice] Add structured logging
+4. Follow-up PR: [Nice] Add request ID tracing
 ```
 
 ---
