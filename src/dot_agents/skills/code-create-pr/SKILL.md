@@ -139,40 +139,27 @@ Determine the PR title convention before creating the PR:
    - If an issue likely exists but the closing relationship is unclear, ask
      before using a closing keyword.
 
-### 6. Push And Create The PR
+### 6. Push, Create, And Explain The PR
 
 1. Push the branch:
    - `git push -u origin <branch>` if no upstream exists.
    - `git push` if upstream is already configured.
-2. Create or update the PR:
-   - If an open PR already exists for this branch, update its title/body instead
-     of creating a duplicate.
+2. If an open PR already exists for this branch, use it. Otherwise create the
+   PR with the selected title and a brief, accurate sentence explaining the
+   change. Capture its URL or number:
    - GitHub: `gh pr create --base <default-branch> --title "<title>" --body
-     "<body>"`
-   - GitLab: `glab mr create -b <default-branch> -t "<title>" -d "<body>"`
-3. The PR body size should reflect the size of the PR. For a small PR, keep the 
-   PR body short. Most PRs need only a sentence or a few bullets covering what
-   changed and why, followed by the issue line:
-
-   ```markdown
-   - <what changed>
-   - <why this change was needed>
-
-   Closes <issue-id>
-   ```
-
-   Omit the issue line when no issue applies. Do not add a testing section.
-
-  For larger PRs, you may include the following sections when they apply:
-
-  - Summary: One sentence explaining what the PR does, why it's needed and sets
-    the context for the rest of the PR body.
-  - Performance Considerations: List changes made in the name of performance,
-    or tradeoffs made that would hinder performance and for what reason.
-  - Production Readiness: List changes that have been made to make this
-    production ready (e.g., alerts, metrics, logs).
-  - Risk Assessment: How risky this change is to deploy and any mitigations
-    put in place to reduce.
+     "<brief summary>"`
+   - GitLab: `glab mr create -b <default-branch> -t "<title>" -d
+     "<brief summary>"`
+3. Use `code-write-pr-body` to write the full body from the PR's hosted diff
+   and linked issue or request. Give it the PR URL so review-path links point
+   to the exact changed lines discussed in that PR's diff. Keep the opening
+   explanation visible, use collapsible sections and short diff excerpts, and
+   add the issue-closing line when applicable. Do not add a testing section.
+4. Write the exact body to a temporary file, update the PR, and verify the
+   rendered body and each changed-line link:
+   - GitHub: `gh pr edit <number> --body-file <file>`
+   - GitLab: `glab mr update <number> --description-file <file>`
 
 ### 7. Monitor PR Readiness
 
@@ -199,6 +186,8 @@ the repository has CI configured.
      validation command.
    - Commit the conflict-resolution/update changes using the repository's commit
      convention and push the branch.
+   - Regenerate the body with `code-write-pr-body` and update the PR so its diff
+     excerpts and links reflect the new branch state.
    - Re-check PR mergeability after the push.
 4. If CI exists, wait for it:
    - GitHub: prefer `gh pr checks --watch` when available. If checks are still
@@ -208,7 +197,7 @@ the repository has CI configured.
 5. If CI fails:
    - Inspect the failing job logs.
    - If the failure is caused by this branch, fix it, rerun local checks, commit,
-     push, and monitor CI again.
+     push, refresh the PR body and diff links, and monitor CI again.
    - If the failure is clearly pre-existing or infrastructure-related, capture
      the evidence and report it as an unresolved caveat instead of masking it in
      the PR body.
