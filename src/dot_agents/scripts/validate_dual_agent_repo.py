@@ -3,9 +3,19 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
+
+import sync_qmd
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -13,6 +23,8 @@ SRC = ROOT / "src"
 SHARED = SRC / "dot_agents"
 CLAUDE = SRC / "dot_claude"
 CODEX = SRC / "dot_codex"
+GEMINI = SRC / "dot_gemini"
+QMD_TEMPLATE = SRC / "dot_config" / "qmd" / "dotagents.yml.tmpl"
 
 
 def fail(message: str) -> None:
@@ -33,17 +45,25 @@ def validate_required_paths() -> None:
     for path in [
         ROOT / "CLAUDE.md",
         ROOT / "AGENTS.md",
+        SHARED / "AGENTS.md",
         SHARED / "skills",
         SHARED / "knowledge",
         SHARED / "scripts",
-        CLAUDE / "CLAUDE.md",
+        SHARED / "scripts" / "sync_qmd.py",
+        SHARED / "scripts" / "log_kb_event.py",
+        SHARED / "scripts" / "log_kb_event.sh",
+        SHARED / "scripts" / "kb_stats.py",
+        CLAUDE / "CLAUDE.md.tmpl",
         CLAUDE / "settings.json.tmpl",
         CLAUDE / "symlink_skills",
         CLAUDE / "symlink_knowledge",
         CLAUDE / "symlink_scripts",
-        CODEX / "AGENTS.md",
+        CODEX / "AGENTS.md.tmpl",
         CODEX / "private_config.toml",
         CODEX / "hooks.json.tmpl",
+        GEMINI / "config" / "AGENTS.md.tmpl",
+        GEMINI / "config" / "hooks.json.tmpl",
+        QMD_TEMPLATE,
     ]:
         require(path)
 
@@ -122,13 +142,55 @@ def validate_root_instruction_contract() -> None:
 
 
 def validate_global_instruction_parity() -> None:
-    claude_path = CLAUDE / "CLAUDE.md"
-    codex_path = CODEX / "AGENTS.md"
-    if read(claude_path) != read(codex_path):
+    expected = '{{ include "dot_agents/AGENTS.md" }}'
+    for stale in [CLAUDE / "CLAUDE.md", CODEX / "AGENTS.md", GEMINI / "config" / "AGENTS.md"]:
+        if stale.exists():
+            fail(f"remove duplicate static file {stale.relative_to(ROOT)}; use .tmpl include instead")
+    for tmpl in [
+        CLAUDE / "CLAUDE.md.tmpl",
+        CODEX / "AGENTS.md.tmpl",
+        GEMINI / "config" / "AGENTS.md.tmpl",
+    ]:
+        actual = read(tmpl).strip()
+        if actual != expected:
+            fail(f"{tmpl.relative_to(ROOT)} has {actual!r}, expected {expected!r}")
+
+
+def validate_qmd_config() -> None:
+    expected = sync_qmd.render_config(
+        SHARED / "knowledge",
+        "{{ .chezmoi.homeDir }}/.agents/knowledge",
+    )
+    actual = read(QMD_TEMPLATE)
+    if actual != expected:
         fail(
-            f"{claude_path.relative_to(ROOT)} and {codex_path.relative_to(ROOT)} "
-            "must be byte-identical"
+            f"{QMD_TEMPLATE.relative_to(ROOT)} is out of sync with knowledge frontmatter; "
+            "run: python3 src/dot_agents/scripts/sync_qmd.py --write-template src/dot_config/qmd/dotagents.yml.tmpl"
         )
+
+
+def validate_codex_config() -> None:
+    config_path = CODEX / "private_config.toml"
+    text = read(config_path)
+    if tomllib is not None:
+        try:
+            parsed = tomllib.loads(text)
+        except Exception as exc:
+            fail(f"{config_path.relative_to(ROOT)} invalid TOML: {exc}")
+        servers = parsed.get("mcp_servers", {})
+        if "qmd_kb" not in servers:
+            fail(f"{config_path.relative_to(ROOT)} missing [mcp_servers.qmd_kb]")
+    elif "[mcp_servers.qmd_kb]" not in text:
+        fail(f"{config_path.relative_to(ROOT)} missing [mcp_servers.qmd_kb]")
+
+
+def validate_hook_templates() -> None:
+    for path in [CODEX / "hooks.json.tmpl", GEMINI / "config" / "hooks.json.tmpl"]:
+        rendered = read(path).replace("{{ .chezmoi.homeDir }}", "/tmp/home")
+        try:
+            json.loads(rendered)
+        except json.JSONDecodeError as exc:
+            fail(f"{path.relative_to(ROOT)} renders invalid JSON: {exc}")
 
 
 def main() -> int:
@@ -139,6 +201,9 @@ def main() -> int:
     validate_no_stale_shared_paths()
     validate_root_instruction_contract()
     validate_global_instruction_parity()
+    validate_qmd_config()
+    validate_codex_config()
+    validate_hook_templates()
     print("dual-agent repository validation passed")
     return 0
 

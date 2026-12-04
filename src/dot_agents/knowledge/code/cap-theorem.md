@@ -2,7 +2,7 @@
 slug: cap-theorem
 categories: [architecture]
 priority: 3
-description: A distributed system can guarantee only two of: consistency, availability, and partition tolerance.
+description: A distributed system can guarantee only two of consistency, availability, and partition tolerance.
 applies_when:
   - designing distributed systems
   - choosing database consistency model

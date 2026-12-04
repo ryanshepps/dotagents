@@ -32,11 +32,11 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Read",
+        "matcher": "Read|Bash|mcp__qmd_kb__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "bash {{ .chezmoi.homeDir }}/.claude/hooks/log-knowledge-fetch.sh"
+            "command": "bash {{ .chezmoi.homeDir }}/.claude/hooks/log-knowledge-fetch.sh --runtime claude"
           }
         ]
       },

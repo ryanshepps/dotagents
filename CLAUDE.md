@@ -13,7 +13,7 @@ in both files.
 - Do not put shared skills, shared knowledge, or shared helper scripts directly under `src/dot_claude/` or `src/dot_codex/`.
 - When adding a Claude slash command in `src/dot_claude/commands/<name>.md`, add a matching shared skill in `src/dot_agents/skills/<name>/SKILL.md` so Codex has the same workflow.
 - When adding shared guidance to either root instruction file, update the sibling root instruction file.
-- Keep the global instruction files `src/dot_claude/CLAUDE.md` and `src/dot_codex/AGENTS.md` byte-identical; edit both together.
+- Keep the canonical global instructions in `src/dot_agents/AGENTS.md` and render them into Claude, Codex, and Antigravity via `src/dot_claude/CLAUDE.md.tmpl`, `src/dot_codex/AGENTS.md.tmpl`, and `src/dot_gemini/config/AGENTS.md.tmpl`.
 - Validate compatibility with `python3 src/dot_agents/scripts/validate_dual_agent_repo.py`.
 
 ## Purpose
@@ -45,18 +45,26 @@ Use:
 .chezmoiroot
 src/
   dot_agents/
+    AGENTS.md               # Canonical global instructions (included by Claude/Codex/agy)
     skills/                 # Shared Claude/Codex skills
     knowledge/              # Shared code/write knowledge bases
     scripts/                # Shared KB and validation scripts
   dot_claude/
+    CLAUDE.md.tmpl          # Includes dot_agents/AGENTS.md
     commands/               # Claude slash commands
     hooks/                  # Claude-compatible hook scripts
     settings.json.tmpl      # Claude settings
     symlink_*               # Compatibility links to ~/.agents/*
   dot_codex/
-    AGENTS.md               # Codex global instructions
-    config.toml             # Codex global config
+    AGENTS.md.tmpl          # Includes dot_agents/AGENTS.md
+    private_config.toml     # Codex global config (incl. qmd_kb MCP)
     hooks.json.tmpl         # Codex hook config
+  dot_config/
+    qmd/dotagents.yml.tmpl  # Dedicated qmd index (code/languages/write)
+  dot_gemini/
+    config/
+      AGENTS.md.tmpl        # Includes dot_agents/AGENTS.md
+      hooks.json.tmpl       # Antigravity (agy) PostToolUse telemetry hook
 ```
 
 Claude sees shared assets through symlinks:

@@ -57,6 +57,7 @@ Use these preferences while reviewing:
 - Prefer the smallest diff that cleanly expresses the change, unless the
   existing foundation is broken enough to justify a rewrite.
 - Handle edge cases when the incremental cost is low.
+- Before starting Step 0, query `qmd_kb` (`collections: ["code"]`) for architecture, design, UX, testing, or resilience laws relevant to the plan (`code` skill).
 
 ## Cognitive Patterns
 

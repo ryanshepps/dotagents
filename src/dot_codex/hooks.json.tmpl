@@ -2,12 +2,12 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Read|mcp__.*read.*",
+        "matcher": "Read|Bash|mcp__.*read.*|mcp__qmd_kb__.*",
         "hooks": [
           {
             "type": "command",
-            "command": "bash {{ .chezmoi.homeDir }}/.claude/hooks/log-knowledge-fetch.sh",
-            "statusMessage": "Logging knowledge fetch"
+            "command": "bash {{ .chezmoi.homeDir }}/.agents/scripts/log_kb_event.sh --runtime codex",
+            "statusMessage": "Logging knowledge event"
           }
         ]
       }

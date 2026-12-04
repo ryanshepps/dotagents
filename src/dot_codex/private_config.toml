@@ -33,3 +33,7 @@ trust_level = "trusted"
 [hooks.state."/home/ryan-sheppard/.codex/hooks.json:post_tool_use:0:0"]
 trusted_hash = "sha256:bb1ba8d6d2f7f2a321df7089b9803ed5f981f84d95a5ed6582d246df0c149744"
 enabled = true
+
+[mcp_servers.qmd_kb]
+command = "qmd"
+args = ["--index", "dotagents", "mcp"]

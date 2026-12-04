@@ -13,18 +13,26 @@ README.md                             -> this file
 src/
   .chezmoi.toml.tmpl                  -> init template; prompts for work bool
   dot_agents/                         -> materializes to ~/.agents/
+    AGENTS.md                         -> canonical global instructions
     skills/                           -> shared skills, each with SKILL.md
     knowledge/                        -> shared code/write knowledge bases
     scripts/                          -> shared helper and validation scripts
   dot_claude/                         -> materializes to ~/.claude/
+    CLAUDE.md.tmpl                    -> includes dot_agents/AGENTS.md
     commands/                         -> Claude slash commands
     hooks/executable_*.sh             -> Claude-compatible hook scripts
     settings.json.tmpl                -> Claude settings
     symlink_*                         -> ~/.claude compatibility links
   dot_codex/                          -> materializes to ~/.codex/
-    AGENTS.md                         -> Codex global instructions
-    config.toml                       -> Codex global config
+    AGENTS.md.tmpl                    -> includes dot_agents/AGENTS.md
+    private_config.toml               -> Codex global config (incl. qmd_kb MCP)
     hooks.json.tmpl                   -> Codex hook config
+  dot_config/
+    qmd/dotagents.yml.tmpl            -> materializes to ~/.config/qmd/dotagents.yml
+  dot_gemini/
+    config/
+      AGENTS.md.tmpl                  -> includes dot_agents/AGENTS.md
+      hooks.json.tmpl                 -> materializes to ~/.gemini/config/hooks.json (agy telemetry)
 ```
 
 ## Runtime Shape
@@ -93,6 +101,38 @@ python3 src/dot_agents/scripts/validate_kb.py --knowledge-dir src/dot_agents/kno
 ```
 
 Use the same commands with `write` for the writing KB.
+
+### Local Search (`qmd`)
+
+The knowledge base uses a dedicated `qmd` index (`--index dotagents`, configured
+at `~/.config/qmd/dotagents.yml`) split into three non-overlapping collections
+so MOCs and unrelated language guides do not pollute searches:
+
+- `code` — language-agnostic engineering laws, UX, testing, design, and style leaves.
+- `languages` (`includeByDefault: false`) — per-language coding guides (fetched explicitly by language).
+- `write` — prose craft leaves.
+
+One-time setup on a machine (after `ccm apply`):
+
+```bash
+bun install -g @tobilu/qmd
+python3 ~/.agents/scripts/sync_qmd.py --register-mcp
+```
+
+Codex picks up `[mcp_servers.qmd_kb]` automatically from `~/.codex/config.toml`.
+`--register-mcp` registers the matching `qmd_kb` server in both Claude Code
+(`~/.claude.json`) and Antigravity (`~/.gemini/config/mcp_config.json`).
+
+Check `qmd` adoption, MOC fallback rates, and leaf fetch stats with:
+
+```bash
+python3 ~/.agents/scripts/kb_stats.py [--since YYYY-MM-DD]
+```
+If you add a `languages`-category leaf or MOC, regenerate the template before committing:
+
+```bash
+python3 src/dot_agents/scripts/sync_qmd.py --write-template src/dot_config/qmd/dotagents.yml.tmpl
+```
 
 ## Compatibility Rules
 

@@ -1,72 +1,44 @@
 ---
 name: knowledge-stats
-description: Report fetch frequency stats for a domain-scoped knowledge base from the PostToolUse hook log at ~/.agents/knowledge/<domain>/.stats/fetches.jsonl. Use when reviewing which leaves and MOCs are read most/least, to inform manual priority adjustments. Read-only.
+description: Report fetch frequency and qmd retrieval analytics for the shared knowledge base from PostToolUse hook logs at ~/.agents/knowledge/.stats/qmd_events.jsonl and ~/.agents/knowledge/<domain>/.stats/fetches.jsonl. Use when reviewing qmd adoption, MOC fallback rates, or which leaves are read most/least. Read-only.
 ---
 
 # Knowledge Stats
 
 ## Purpose
 
-Aggregates per-domain `~/.agents/knowledge/<domain>/.stats/fetches.jsonl` (written by `log-knowledge-fetch.sh` PostToolUse hook on every Read of a `~/.agents/knowledge/<domain>/*.md` file). Reports fetch counts split by leaf vs MOC. Cumulative, all-time. Read-only — never edits priorities.
+Aggregates cross-runtime `PostToolUse` hook logs (Claude Code, Codex, and Antigravity) written by `~/.agents/scripts/log_kb_event.py`:
+
+- `~/.agents/knowledge/.stats/qmd_events.jsonl` — `qmd_kb` MCP calls and `qmd --index dotagents` CLI calls (runtime, channel, tool, collections, structured vs. bare queries, errors).
+- `~/.agents/knowledge/<domain>/.stats/fetches.jsonl` — leaf and MOC reads (across `Read`/`read_file`, `Bash`/`run_command`, and `qmd get`).
+
+Read-only — never edits priorities or knowledge files.
 
 ## When to Use
 
-- User asks for knowledge fetch stats / metrics / "what gets fetched most" — ask which domain if unclear
-- Periodic review to inform manual priority bumps or demotions
-- Identifying never-fetched entries (demote / delete candidates)
+- User asks how `qmd` retrieval is doing (`qmd` vs. MOC fallback rate, errors, query quality)
+- User asks for knowledge fetch stats / metrics / "what gets fetched most"
+- Periodic review to inform manual priority bumps, demotions, or never-fetched pruning
 
 ## Inputs
 
-Argument: `[domain]` — `code`, `write`, or omitted (report both, two sections).
-
-Per-domain inputs:
-- Log: `~/.agents/knowledge/<domain>/.stats/fetches.jsonl` (one JSON per line: `{ts, path, domain}`)
-- Knowledge dir: `~/.agents/knowledge/<domain>/` — used to classify leaf vs MOC and surface never-fetched files
-
-If no domain arg → emit both reports back-to-back, headed by domain.
+Optional arguments:
+- `[domain]` — `qmd`, `code`, `write`, or omitted (report `qmd` analytics followed by `code` and `write`).
+- `[--since YYYY-MM-DD]` — filter stats to a date window (e.g., since the `qmd` rollout).
 
 ## Method
 
-For each domain:
-1. Read JSONL log. Count occurrences per `path`.
-2. For each path, read frontmatter — `type: moc` → MOC, else leaf.
-3. List all `*.md` files in `~/.agents/knowledge/<domain>/` (excluding `.stats/`) — any not in the count map = 0 fetches.
-4. Emit two tables sorted descending by count:
-   - **Leaves** — `count | slug | priority`
-   - **MOCs** — `count | name`
-5. Append a **Never fetched** section listing leaves with count 0 (sorted by priority asc, so foundational-but-cold surfaces first).
+Run the shared stats script:
 
-## Output Shape
-
+```bash
+python3 ~/.agents/scripts/kb_stats.py [qmd|code|write] [--since YYYY-MM-DD]
 ```
-# Knowledge Fetch Stats — <domain>
 
-Source: ~/.agents/knowledge/<domain>/.stats/fetches.jsonl
-Range: <earliest ts> → <latest ts>
-Total fetches: N
-
-## Leaves (top 20)
-| count | slug | priority |
-|------:|------|---------:|
-|   42  | conways-law | 1 |
-...
-
-## MOCs
-| count | name |
-|------:|------|
-|  103  | index |
-|   58  | architecture |
-...
-
-## Never fetched (N entries)
-- foo (p1)
-- bar (p3)
-...
-```
+Present the output directly without modifying any files.
 
 ## Rules
 
-- Do NOT recommend priority changes. The user reads the stats and decides.
+- Do NOT recommend priority changes unless asked. The user reads the stats and decides.
 - Do NOT edit any files. Report only.
-- If a domain's log is missing or empty, say so plainly for that domain and skip its tables.
-- Truncate leaf table to top 20 by default; mention total leaf count.
+- If a log is missing or empty, state that plainly and continue with the remaining sections.
+- Truncate leaf tables to top 20 by default; mention total leaf count.

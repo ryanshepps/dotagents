@@ -30,6 +30,8 @@ skill, with this repo's dated plan convention: plans usually live at
    - `--all` or no task selector: every `.` row in `§T` order.
 5. If there is no `§T` table, infer the smallest actionable task list from the
    plan and ask before proceeding.
+6. Consult the `code` skill via `qmd_kb` (`collections: ["code"]`, plus the target
+   language guide in `languages`) for rules governing the selected tasks.
 
 ## Plan Before Editing
 

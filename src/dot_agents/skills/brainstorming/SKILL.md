@@ -15,13 +15,11 @@ Start by understanding the current project context, then ask questions one at a 
 
 Brainstorming is decision-heavy work — scope, alternatives, stop conditions. Use the **code knowledge base** at `~/.agents/knowledge/code/` to ground reasoning, following the same protocol as the `code` skill.
 
-Entry points:
-1. Read `~/.agents/knowledge/code/index.md` to discover territories.
-2. Pick the MOCs that match the current brainstorm. Decide case by case; don't anchor on a default set.
-3. Pick leaves by description + `applies_when`. Prefer priority 1 unless the task needs niche entries. Follow `related:` fields when adjacent leaves strengthen the reasoning.
+Retrieval:
+1. Query `qmd_kb` (`collections: ["code"]`, or `qmd --index dotagents query -c code` CLI) with structured `intent`/`lex`/`vec` queries tailored to the brainstorm's design/UX/architecture tradeoffs. Only query `collections: ["languages"]` when language-specific tradeoffs are in scope.
+2. If `qmd` is unavailable, fall back to reading `~/.agents/knowledge/code/index.md` and picking relevant category MOCs (`architecture`, `design`, `ux`, `planning`, `quality`, `decisions`, etc.).
+3. Read selected leaves via the `Read` tool (`~/.agents/knowledge/code/<slug>.md`) — the PostToolUse hook auto-logs the fetch to `~/.agents/knowledge/code/.stats/fetches.jsonl`. Don't bypass with `cat`/`grep`; stats only increment on `Read`. Follow `related:` fields when adjacent leaves strengthen reasoning.
 4. Re-fetch as the brainstorm shape shifts — different phases (understanding, alternatives, design) often need different leaves.
-
-Read each knowledge file via the `Read` tool — the PostToolUse hook auto-logs the fetch to `~/.agents/knowledge/code/.stats/fetches.jsonl`. Don't bypass with `cat`/`grep`; the stats only increment on `Read`.
 
 ### Audit trail (MANDATORY)
 
@@ -42,7 +40,7 @@ Rules:
 
 **Understanding the idea:**
 - Check out the current project state first (files, docs, recent commits)
-- Hit the KB before asking probing questions: read `index.md`, then pull whichever MOCs and leaves fit the task
+- Hit the KB before asking probing questions: query `qmd_kb` (or fall back to `index.md`) and pull the leaves that fit the task
 - Ask questions one at a time to refine the idea
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Only one question per message - if a topic needs more exploration, break it into multiple questions

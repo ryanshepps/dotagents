@@ -38,4 +38,4 @@ Don't add comments to code. If code needs a comment to be understood, refactor i
 - Knowledge base: `~/.agents/knowledge/`
 - Helper scripts: `~/.agents/scripts/`
 
-When a task needs reusable workflow guidance, prefer the relevant skill. When a task needs code or writing judgment, use the `code` or `write` skill and fetch only the relevant knowledge entries.
+When a task needs reusable workflow guidance, prefer the relevant skill. Before implementing a new feature or module, refactoring, reviewing a PR, evaluating an architecture/design/UX tradeoff, or drafting/revising prose, load the `code` or `write` skill and consult the knowledge base via `qmd_kb` (using structured `intent` + short 2–3 word `lex`/`vec` searches, one concern per query, and reading matching leaves + language guide). Skip only for trivial one-line edits, merge-conflict resolution, or pure lookups.

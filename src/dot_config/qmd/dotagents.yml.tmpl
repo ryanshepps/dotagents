@@ -1,0 +1,57 @@
+collections:
+  code:
+    path: {{ .chezmoi.homeDir }}/.agents/knowledge/code
+    pattern: "**/*.md"
+    ignore:
+      - ".stats/**"
+      - "architecture.md"
+      - "communication.md"
+      - "decisions.md"
+      - "design.md"
+      - "index.md"
+      - "languages.md"
+      - "planning.md"
+      - "prs.md"
+      - "quality.md"
+      - "scale.md"
+      - "style.md"
+      - "teams.md"
+      - "testing.md"
+      - "ux.md"
+      - "designing-testable-cpp-robotics.md"
+      - "writing-cpp.md"
+      - "writing-elixir.md"
+      - "writing-front-end.md"
+      - "writing-java.md"
+      - "writing-kotlin.md"
+      - "writing-python.md"
+      - "writing-rails.md"
+      - "writing-react-hooks.md"
+      - "writing-react-native.md"
+      - "writing-ruby.md"
+      - "writing-rust.md"
+    context:
+      "": "Software engineering laws, architecture, design, UX, testing, style, and workflow principles (language-agnostic)"
+  languages:
+    path: {{ .chezmoi.homeDir }}/.agents/knowledge/code
+    pattern: "{designing-testable-cpp-robotics,writing-cpp,writing-elixir,writing-front-end,writing-java,writing-kotlin,writing-python,writing-rails,writing-react-hooks,writing-react-native,writing-ruby,writing-rust}.md"
+    includeByDefault: false
+    context:
+      "": "Per-language coding rules and style guides (TypeScript/React, Python, Rust, C++, Elixir, Java, Kotlin, Ruby, Rails)"
+  write:
+    path: {{ .chezmoi.homeDir }}/.agents/knowledge/write
+    pattern: "**/*.md"
+    ignore:
+      - ".stats/**"
+      - "critique.md"
+      - "format.md"
+      - "index.md"
+      - "social.md"
+      - "structure.md"
+      - "tone.md"
+    context:
+      "": "Prose craft rules: tone, structure, formatting, social writing, and critique"
+models:
+  embed: hf:ggml-org/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf
+  generate: hf:tobil/qmd-query-expansion-1.7B-gguf/qmd-query-expansion-1.7B-q4_k_m.gguf
+  rerank: hf:ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF/qwen3-reranker-0.6b-q8_0.gguf

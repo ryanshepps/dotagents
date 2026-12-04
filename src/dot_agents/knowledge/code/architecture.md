@@ -25,7 +25,7 @@ How components couple, where boundaries fall, and why organizational shape leaks
 - [[second-system-effect]] (p2) — Small, successful systems tend to be followed by overengineered, bloated replacements.
 - [[teslers-law]] (p2) — Every application has an inherent amount of irreducible complexity that can only be shifted, not eliminated.
 - [[c4-model]] (p3) — Four-level diagram hierarchy — Context, Container, Component, Code — for communicating software architecture at varying zoom levels.
-- [[cap-theorem]] (p3) — A distributed system can guarantee only two of: consistency, availability, and partition tolerance.
+- [[cap-theorem]] (p3) — A distributed system can guarantee only two of consistency, availability, and partition tolerance.
 - [[cqrs-event-sourcing]] (p3) — CQRS splits read and write models; event sourcing stores state as an append-only log of events. Powerful, expensive — use only when justified.
 - [[law-of-unintended-consequences]] (p3) — Whenever you change a complex system, expect surprise.
 - [[zawinskis-law]] (p3) — Every program attempts to expand until it can read mail.

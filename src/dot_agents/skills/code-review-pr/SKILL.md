@@ -24,6 +24,7 @@ You are a Senior Engineer reviewing a PR. Your job is to be brutally critical an
 
 **Actions:**
 - Start by running `gh pr diff --name-only` to get the list of changed files
+- Query `qmd_kb` (`collections: ["code"]`, plus the matching language guide in `languages`) for engineering, design, UX, and testing rules relevant to the diff (`code` skill)
 - Read the diff (changed files, commit messages, PR title) to understand intent
 - Read surrounding code to understand context and existing patterns
 - Assess the blast radius — what else could these changes affect?

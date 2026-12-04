@@ -1,0 +1,16 @@
+{
+  "knowledge-telemetry": {
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash {{ .chezmoi.homeDir }}/.agents/scripts/log_kb_event.sh --runtime agy",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
