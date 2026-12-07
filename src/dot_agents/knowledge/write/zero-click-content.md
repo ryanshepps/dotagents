@@ -1,6 +1,6 @@
 ---
 slug: zero-click-content
-categories: [social, structure]
+categories: [social]
 priority: 1
 description: Give the full payload inside the post. Don't tease and link out. Algorithms suppress off-platform links; readers reward in-feed value with engagement that compounds.
 applies_when:

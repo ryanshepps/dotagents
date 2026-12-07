@@ -131,13 +131,8 @@ WRITE_CATEGORY_META: CategoryMeta = {
     ),
     "structure": (
         "Structure",
-        "Composition: openings, transitions, evidence, narrative arc.",
-        "How a piece is built — openings that earn attention, transitions that carry weight, evidence that lands. Use when outlining, drafting long-form, or fixing a piece that wanders.",
-    ),
-    "format": (
-        "Format",
-        "Genre rules per surface: blog, email, PR comment, slack, doc.",
-        "Surface-specific rules — what works in a blog post fails in an email. Use when picking conventions for the channel: length, headers, salutations, sign-offs.",
+        "Composition: openings, transitions, evidence, narrative arc, and surface rules.",
+        "How a piece is built — openings that earn attention, transitions that carry weight, evidence that lands, and surface conventions. Use when outlining, drafting long-form or email, or fixing a piece that wanders.",
     ),
     "social": (
         "Social",
@@ -151,12 +146,19 @@ WRITE_CATEGORY_META: CategoryMeta = {
     ),
 }
 
-WRITE_CATEGORY_TENSIONS: Tensions = {}
+WRITE_CATEGORY_TENSIONS: Tensions = {
+    "structure": [
+        "**End with idea, not summary** vs **end with engagement ask** — long-form pieces land strongest on a fresh thought or image rather than a recap, while algorithmic social feeds reward a specific, low-friction reply prompt. Let the medium decide: essays close cleanly; feed posts earn replies unless the story's ending stands alone.",
+    ],
+    "social": [
+        "**End with engagement ask** vs **end with idea, not summary** — algorithmic feeds reward a specific, low-friction reply prompt, while story posts and long-form essays land harder on a fresh thought or image. Skip the ask when the ending already carries emotional weight.",
+    ],
+}
 
 WRITE_GROUP_ORDER: GroupOrder = [
     (
         "Composition",
-        ["tone", "structure", "format", "social"],
+        ["tone", "structure", "social"],
         "Craft rules grouped by the dimension they shape: how it sounds, how it's built, where it lives.",
     ),
     (
@@ -253,7 +255,7 @@ def render_index(groups: dict[str, list[Leaf]], meta: CategoryMeta, group_order:
     total = len({leaf["slug"] for leaves in groups.values() for leaf in leaves})
     domain_blurb = {
         "code": "Software-engineering laws, language rules, and cross-cutting craft guides. Leaves declare priority (1=foundational, 5=niche), applies_when (task contexts), and categories (list).",
-        "write": "Prose craft: tone, structure, format. Leaves declare priority (1=foundational, 5=niche), applies_when (writing contexts), and categories (list).",
+        "write": "Prose craft: tone, structure, social, critique. Leaves declare priority (1=foundational, 5=niche), applies_when (writing contexts), and categories (list).",
     }.get(domain, "Knowledge base.")
     lines = [
         "---",

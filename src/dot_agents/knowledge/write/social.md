@@ -19,3 +19,7 @@ Hooks, skimmable layout, platform-native structure, content pillars, and persona
 - [[hook-pattern-library]] (p2) — Named hook templates — curiosity gap, contrarian, before/after, listicle, story, stat, question. Reach for the pattern that matches the payload when the opening line won't come.
 - [[platform-native-structure]] (p2) — Each platform has its own form. X rewards brevity and wit; LinkedIn rewards white space and business framing; threads run serial. Don't cross-post identically — rewrite for the surface.
 - [[profile-as-funnel]] (p2) — Your bio is a positioning statement, not a description. Visitors decide in 5 seconds whether to follow. State who you help, how, and the proof. Cut everything else.
+
+## Tensions
+
+- **End with engagement ask** vs **end with idea, not summary** — algorithmic feeds reward a specific, low-friction reply prompt, while story posts and long-form essays land harder on a fresh thought or image. Skip the ask when the ending already carries emotional weight.

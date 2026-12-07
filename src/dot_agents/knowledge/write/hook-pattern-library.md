@@ -1,6 +1,6 @@
 ---
 slug: hook-pattern-library
-categories: [structure, social]
+categories: [social]
 priority: 2
 description: Named hook templates — curiosity gap, contrarian, before/after, listicle, story, stat, question. Reach for the pattern that matches the payload when the opening line won't come.
 applies_when:

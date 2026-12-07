@@ -1,6 +1,6 @@
 ---
 slug: hook-stops-the-scroll
-categories: [structure, social]
+categories: [social]
 priority: 1
 description: First line of a social post must earn a scroll-stop. Treat it as a separate craft from the body — its only job is to make the reader pause and expand.
 applies_when:

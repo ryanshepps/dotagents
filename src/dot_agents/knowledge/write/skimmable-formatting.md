@@ -1,6 +1,6 @@
 ---
 slug: skimmable-formatting
-categories: [structure, social]
+categories: [social]
 priority: 1
 description: Social posts get skimmed on mobile. Short paragraphs, line breaks between thoughts, no walls of text. Readability on a phone screen is the constraint.
 applies_when:

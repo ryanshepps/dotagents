@@ -7,7 +7,7 @@ applies_when:
   - drafting a persuasive post, landing page, or sales email
   - stuck on the order of ideas in a piece
   - revising copy that "has the right pieces but doesn't move"
-related: [hook-pattern-library, lead-with-the-news, structure]
+related: [hook-pattern-library, lead-with-the-news]
 source: https://copyhackers.com/2015/10/copywriting-formula/
 ---
 

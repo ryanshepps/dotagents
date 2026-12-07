@@ -48,9 +48,9 @@ If unclear, ask which intent in one short message before proceeding.
 ### Fallback (when `qmd` is unavailable)
 
 1. Read `~/.agents/knowledge/write/index.md` to see available territories.
-2. Pick 1-2 MOCs by intent (`tone`, `structure`, `format`, `social`, `critique`):
-   - compose: `structure.md` and `tone.md`; add `format.md` or `social.md` when the surface is known.
-   - tone-check: `tone.md` and `critique.md`; add `format.md` for genre-specific rules.
+2. Pick 1-2 MOCs by intent (`tone`, `structure`, `social`, `critique`):
+   - compose: `structure.md` and `tone.md`; add `social.md` when drafting for social feeds.
+   - tone-check: `tone.md` and `critique.md`.
    - revise: usually `structure.md` for flow and `tone.md` for voice.
 3. Pick 2-5 leaves by description + `applies_when` and read them fully via `Read`.
 

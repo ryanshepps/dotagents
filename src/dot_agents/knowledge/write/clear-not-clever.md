@@ -7,7 +7,7 @@ applies_when:
   - drafting any social post
   - revising a hook that "sounds cute" but doesn't land
   - tempted to use wordplay, puns, or insider jokes in an opener
-related: [cut-clutter, just-say-it, hook-stops-the-scroll]
+related: [cut-clutter, avoid-hedging, hook-stops-the-scroll]
 source: https://digitalwritinglaws.com/
 ---
 
@@ -17,7 +17,7 @@ source: https://digitalwritinglaws.com/
 
 ## Why
 
-Distinct from [[cut-clutter]] (which removes filler) and [[just-say-it]] (which removes hedging). This rule is about the trap of *writing for your own amusement* — turning a phrase, landing a pun, being seen as smart — at the cost of the reader understanding you in two seconds.
+Distinct from [[cut-clutter]] (which removes filler) and [[avoid-hedging]] (which removes hedging). This rule is about the trap of *writing for your own amusement* — turning a phrase, landing a pun, being seen as smart — at the cost of the reader understanding you in two seconds.
 
 On a feed, the reader is not impressed by your cleverness if they don't get the post on the first pass. They scroll. Cleverness only pays when the reader has already committed; on a hook line, it almost always costs.
 

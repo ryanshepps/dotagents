@@ -7,7 +7,7 @@ applies_when:
   - writing or revising a social bio
   - auditing a profile that gets visits but few follows
   - rebranding after a niche shift
-related: [content-pillars, clear-not-clever, just-say-it]
+related: [content-pillars, clear-not-clever, avoid-hedging]
 source: https://www.justinwelsh.me/article/the-linkedin-playbook
 ---
 

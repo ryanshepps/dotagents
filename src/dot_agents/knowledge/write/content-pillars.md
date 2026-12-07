@@ -7,7 +7,7 @@ applies_when:
   - starting a new social presence
   - auditing a feed that "doesn't feel coherent"
   - deciding whether to post about a topic outside your usual range
-related: [profile-as-funnel, platform-native-structure, tone]
+related: [profile-as-funnel, platform-native-structure]
 source: https://www.justinwelsh.me/article/linkedin-strategy
 ---
 

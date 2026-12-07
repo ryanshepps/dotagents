@@ -1,6 +1,6 @@
 ---
 slug: one-idea-per-post
-categories: [structure, social]
+categories: [social]
 priority: 1
 description: Each social post carries exactly one idea. One tweet = one claim. One thread = one argument. One LinkedIn post = one insight. Multiple ideas = no idea lands.
 applies_when:

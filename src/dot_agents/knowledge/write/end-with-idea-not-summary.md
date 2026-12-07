@@ -7,7 +7,7 @@ applies_when:
   - drafting blog posts, essays, or any non-reference prose
   - revising weak conclusions
   - critiquing pieces that fizzle out
-related: [lead-with-the-news, surprise-as-engine, cut-warmup-openings]
+related: [lead-with-the-news, surprise-as-engine, cut-warmup-openings, end-with-engagement-ask]
 ---
 
 # End with Idea, Not Summary

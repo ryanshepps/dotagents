@@ -1,6 +1,6 @@
 ---
 slug: end-with-engagement-ask
-categories: [structure, social]
+categories: [social]
 priority: 2
 description: On social, the close is often an explicit prompt for replies, not a fresh thought. Engagement signals beat aesthetic endings on algorithmic feeds — but the ask must feel earned, not bolted on.
 applies_when:
