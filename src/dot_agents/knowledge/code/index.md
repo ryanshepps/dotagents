@@ -5,18 +5,18 @@ type: moc
 
 # Knowledge Base — code
 
-116 entries. Software-engineering laws, language rules, and cross-cutting craft guides. Leaves declare priority (1=foundational, 5=niche), applies_when (task contexts), and categories (list).
+124 entries. Software-engineering laws, language rules, and cross-cutting craft guides. Leaves declare priority (1=foundational, 5=niche), applies_when (task contexts), and categories (list).
 
 ## Task territories (software engineering laws)
 
 Engineering laws grouped by the kind of decision they inform.
 
-- [[architecture]] — Laws governing system structure, coupling, service boundaries. (20 entries)
-- [[design]] — Code patterns: DRY, KISS, YAGNI, SOLID, abstractions, coupling. (20 entries)
+- [[architecture]] — Laws governing system structure, coupling, service boundaries. (28 entries)
+- [[design]] — Code patterns: DRY, KISS, YAGNI, SOLID, abstractions, coupling. (21 entries)
 - [[teams]] — Organizational dynamics, communication, team sizing, coordination. (8 entries)
-- [[planning]] — Estimation, timelines, optimization decisions, scoping. (14 entries)
-- [[quality]] — Testing, technical debt, code health, resilience. (25 entries)
-- [[scale]] — Performance, concurrency, parallelization limits, network effects. (4 entries)
+- [[planning]] — Estimation, timelines, optimization decisions, scoping. (15 entries)
+- [[quality]] — Testing, technical debt, code health, resilience. (29 entries)
+- [[scale]] — Performance, concurrency, parallelization limits, network effects. (8 entries)
 - [[decisions]] — Cognitive biases, heuristics, mental models for reasoning. (21 entries)
 
 ## UX & Design

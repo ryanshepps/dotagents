@@ -28,4 +28,5 @@ Code-level patterns for what to abstract, what to leave concrete, and when copyi
 - [[principle-of-least-astonishment]] (p2) — Software and interfaces should behave in a way that least surprises users and other developers.
 - [[teslers-law]] (p2) — Every application has an inherent amount of irreducible complexity that can only be shifted, not eliminated.
 - [[lehmans-laws]] (p3) — Software that reflects the real world must evolve, and that evolution has predictable limits.
+- [[realtime-client-push]] (p3) — Pick SSE for one-way server-to-client streams, WebSockets only for full-duplex or binary traffic, and long polling only as a fallback.
 - [[zawinskis-law]] (p3) — Every program attempts to expand until it can read mail.
