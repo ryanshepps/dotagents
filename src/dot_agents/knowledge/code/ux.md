@@ -10,23 +10,24 @@ Perception, cognition, and interaction laws governing how users experience inter
 ## Entries (by priority)
 
 - [[cognitive-load]] (p1) — The mental effort required to use an interface — minimize it, because users have a finite budget per task.
-- [[fitts-law]] (p1) — Time to click a target is a function of its distance and size — make important targets large and close.
+- [[doherty-threshold]] (p1) — Keep system response under 400ms — below that threshold, users stay in flow and productivity climbs sharply.
 - [[hicks-law]] (p1) — Decision time grows with the number and complexity of options — fewer, simpler choices mean faster action.
 - [[jakobs-law]] (p1) — Users spend most of their time on other sites — they expect yours to work the same way.
 - [[mental-model]] (p1) — Users interact based on what they think the system does — friction spikes when the interface violates their model.
-- [[pareto-principle]] (p1) — 80% of the problems result from 20% of the causes.
 - [[choice-overload]] (p2) — Too many options paralyze users — decision quality and satisfaction drop as choice count rises.
 - [[chunking]] (p2) — Group related information into meaningful units so users can process and recall it more easily.
-- [[doherty-threshold]] (p2) — Keep system response under 400ms — below that threshold, users stay in flow and productivity climbs sharply.
+- [[fitts-law]] (p2) — Time to click a target is a function of its distance and size — make important targets large and close.
 - [[forgiving-search]] (p2) — Search must match how users describe things, not how data is stored — substring matching is not search.
 - [[law-of-proximity]] (p2) — Elements close together read as related — use spacing as the primary grouping tool.
 - [[millers-law]] (p2) — Working memory holds about 7±2 items — design around this limit, not against it.
 - [[no-half-built-features]] (p2) — Omit unfinished user-facing features unless explicitly asked to expose work in progress.
 - [[occams-razor]] (p2) — The simplest explanation is often the most accurate one.
+- [[pareto-principle]] (p2) — 80% of the problems result from 20% of the causes.
 - [[parkinsons-law]] (p2) — Work expands to fill the time available for its completion.
 - [[peak-end-rule]] (p2) — Users judge experiences by their peak moment and their end, not the average — invest heavily in both.
 - [[postels-law]] (p2) — Be conservative in what you do, be liberal in what you accept from others.
 - [[teslers-law]] (p2) — Every application has an inherent amount of irreducible complexity that can only be shifted, not eliminated.
+- [[working-memory]] (p2) — The short-term mental buffer users rely on mid-task — offload information to the interface so they do not have to hold it.
 - [[aesthetic-usability-effect]] (p3) — Users perceive aesthetically pleasing designs as more usable, even when underlying usability is identical.
 - [[cognitive-bias]] (p3) — Users' perceptions and decisions are systematically distorted by mental shortcuts — design around these biases, not against them.
 - [[flow]] (p3) — The immersive state where users are fully engaged — design to enter, sustain, and protect it.
@@ -38,5 +39,4 @@ Perception, cognition, and interaction laws governing how users experience inter
 - [[selective-attention]] (p3) — Users focus on a small subset of the screen and ignore the rest — design for where attention lands, not where content lives.
 - [[serial-position-effect]] (p3) — Users best remember the first and last items in a list — put the most important items at those positions.
 - [[von-restorff-effect]] (p3) — An item that looks different from its neighbors gets remembered — use contrast sparingly to highlight what matters.
-- [[working-memory]] (p3) — The short-term mental buffer users rely on mid-task — offload information to the interface so they do not have to hold it.
 - [[zeigarnik-effect]] (p3) — Users remember incomplete tasks better than completed ones — use open loops to draw them back.

@@ -1,7 +1,7 @@
 ---
 slug: surprise-as-engine
 categories: [structure]
-priority: 1
+priority: 2
 description: Readers stay because each paragraph delivers something they didn't expect. Predictable prose loses attention even when it's correct.
 applies_when:
   - drafting essays or blog posts

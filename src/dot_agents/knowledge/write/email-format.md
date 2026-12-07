@@ -1,7 +1,7 @@
 ---
 slug: email-format
 categories: [structure]
-priority: 1
+priority: 2
 description: Email-specific rules — subject states the ask, greeting matches relationship, body leads with the lede, sign-off matches register. Skip ceremony when the relationship allows.
 applies_when:
   - drafting an email

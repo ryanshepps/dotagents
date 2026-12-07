@@ -1,7 +1,7 @@
 ---
 slug: fitts-law
 categories: [ux]
-priority: 1
+priority: 2
 description: Time to click a target is a function of its distance and size — make important targets large and close.
 applies_when:
   - sizing buttons and hit areas

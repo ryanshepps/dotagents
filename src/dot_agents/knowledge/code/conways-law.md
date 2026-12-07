@@ -1,7 +1,7 @@
 ---
 slug: conways-law
 categories: [teams, architecture]
-priority: 1
+priority: 2
 description: Organizations design systems that mirror their own communication structure. Team topology predicts system topology.
 applies_when:
   - designing service boundaries

@@ -1,7 +1,7 @@
 ---
 slug: read-aloud-test
 categories: [tone]
-priority: 1
+priority: 2
 description: Read every draft aloud before publishing. Wherever you stumble, the reader will too. Catches clutter, awkward rhythm, formal phrasings, and run-ons that the eye skims past.
 applies_when:
   - revising any prose

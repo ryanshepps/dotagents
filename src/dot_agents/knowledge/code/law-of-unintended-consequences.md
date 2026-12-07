@@ -1,7 +1,7 @@
 ---
 slug: law-of-unintended-consequences
 categories: [architecture, quality]
-priority: 3
+priority: 2
 description: Whenever you change a complex system, expect surprise.
 applies_when:
   - rolling out a change

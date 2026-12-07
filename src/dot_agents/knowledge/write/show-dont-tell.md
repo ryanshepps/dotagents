@@ -1,7 +1,7 @@
 ---
 slug: show-dont-tell
 categories: [structure]
-priority: 2
+priority: 1
 description: Render scenes through sensory detail and action. Telling states the conclusion ("she was tired"); showing gives the evidence ("she yawned"). Showing builds trust and lets the reader feel the experience.
 applies_when:
   - drafting personal narrative or essays

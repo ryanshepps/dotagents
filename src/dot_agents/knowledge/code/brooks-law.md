@@ -1,7 +1,7 @@
 ---
 slug: brooks-law
 categories: [teams, planning]
-priority: 1
+priority: 3
 description: Adding manpower to a late software project makes it later.
 applies_when:
   - staffing a late project

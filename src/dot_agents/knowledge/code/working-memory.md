@@ -1,7 +1,7 @@
 ---
 slug: working-memory
 categories: [ux]
-priority: 3
+priority: 2
 description: The short-term mental buffer users rely on mid-task — offload information to the interface so they do not have to hold it.
 applies_when:
   - designing multi-step flows

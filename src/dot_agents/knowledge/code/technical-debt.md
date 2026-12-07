@@ -1,7 +1,7 @@
 ---
 slug: technical-debt
 categories: [quality, design, planning]
-priority: 1
+priority: 2
 description: Technical Debt is everything that slows us down when developing software.
 applies_when:
   - weighing shortcuts vs correctness

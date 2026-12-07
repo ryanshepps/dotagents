@@ -1,7 +1,7 @@
 ---
 slug: data-driven-tests
 categories: [testing]
-priority: 2
+priority: 1
 description: Express test cases as `(input, expected_output)` rows — a table the test runner iterates — so adding coverage means adding data, not code.
 applies_when:
   - writing many similar tests

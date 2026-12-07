@@ -1,7 +1,7 @@
 ---
 slug: velocity-masks-decay
 categories: [quality, decisions]
-priority: 2
+priority: 1
 description: Fast feature shipping hides architectural rot — codebase looks healthy until many things break at once.
 applies_when:
   - shipping features fast in same area of code

@@ -1,7 +1,7 @@
 ---
 slug: doherty-threshold
 categories: [ux, quality]
-priority: 2
+priority: 1
 description: Keep system response under 400ms — below that threshold, users stay in flow and productivity climbs sharply.
 applies_when:
   - optimizing UI latency

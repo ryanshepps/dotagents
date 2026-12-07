@@ -1,7 +1,7 @@
 ---
 slug: coverage-marks
 categories: [testing]
-priority: 3
+priority: 2
 description: Plant a named mark on a tricky branch in production code; have the test assert the mark fired — proves the test actually exercised the path it claims to.
 applies_when:
   - a test passes whether or not the interesting branch ran

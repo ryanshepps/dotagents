@@ -1,7 +1,7 @@
 ---
 slug: expectation-tests
 categories: [testing]
-priority: 2
+priority: 1
 description: Store expected output inline next to the assertion; provide an `UPDATE_EXPECT=1` mode that rewrites them when behavior changes intentionally.
 applies_when:
   - assertion outputs are large structured strings (formatted code, JSON, ASTs, logs)

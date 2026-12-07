@@ -1,7 +1,7 @@
 ---
 slug: pareto-principle
 categories: [decisions, quality, planning, ux]
-priority: 1
+priority: 2
 description: 80% of the problems result from 20% of the causes.
 applies_when:
   - prioritizing bugs or features

@@ -1,7 +1,7 @@
 ---
 slug: check-helper
 categories: [testing]
-priority: 3
+priority: 2
 description: Wrap the system-under-test in one `check(input, expected)` function so adding a new test is one line — friction is the real reason test coverage stagnates.
 applies_when:
   - a test file's setup boilerplate dwarfs the assertion
