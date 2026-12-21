@@ -1,146 +1,70 @@
 # dotagents
 
-Personal Claude and Codex configuration, managed by
-[chezmoi](https://www.chezmoi.io/).
+Single-source [chezmoi](https://www.chezmoi.io/) configuration for Claude Code, Codex, and Gemini (Antigravity).
+
+Shared instructions, skills, knowledge bases, and scripts live once in `~/.agents/`. Each runtime gets only the thin adapter it needs.
+
+## Runtime Matrix
+
+| Runtime | Instructions | Shared assets | Hooks | `qmd_kb` MCP |
+| :--- | :--- | :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/CLAUDE.md` | Symlinks to `~/.agents/*` | `~/.claude/settings.json` | `~/.claude.json` (`--register-mcp`) |
+| **Codex** | `~/.codex/AGENTS.md` | Direct (`~/.agents/skills`) | `~/.codex/hooks.json` | `~/.codex/config.toml` (managed) |
+| **Gemini (Antigravity)** | `~/.gemini/config/AGENTS.md` | Direct (`~/.agents/skills`) | `~/.gemini/config/hooks.json` | `~/.gemini/config/mcp_config.json` (`--register-mcp`) |
+
+All three instruction files render from [`src/dot_agents/AGENTS.md`](src/dot_agents/AGENTS.md). Project-level repo rules live in [`CLAUDE.md`](CLAUDE.md) (Claude) and [`AGENTS.md`](AGENTS.md) (Codex and Gemini).
 
 ## Layout
 
 ```text
-.chezmoiroot                          -> points chezmoi at src/
-CLAUDE.md                             -> Claude project instructions
-AGENTS.md                             -> Codex project instructions
-README.md                             -> this file
 src/
-  .chezmoi.toml.tmpl                  -> init template; prompts for work bool
-  dot_agents/                         -> materializes to ~/.agents/
-    AGENTS.md                         -> canonical global instructions
-    skills/                           -> shared skills, each with SKILL.md
-    knowledge/                        -> shared code/write knowledge bases
-    scripts/                          -> shared helper and validation scripts
-  dot_claude/                         -> materializes to ~/.claude/
-    CLAUDE.md.tmpl                    -> includes dot_agents/AGENTS.md
-    commands/                         -> Claude slash commands
-    hooks/executable_*.sh             -> Claude-compatible hook scripts
-    settings.json.tmpl                -> Claude settings
-    symlink_*                         -> ~/.claude compatibility links
-  dot_codex/                          -> materializes to ~/.codex/
-    AGENTS.md.tmpl                    -> includes dot_agents/AGENTS.md
-    private_config.toml               -> Codex global config (incl. qmd_kb MCP)
-    hooks.json.tmpl                   -> Codex hook config
-  dot_config/
-    qmd/dotagents.yml.tmpl            -> materializes to ~/.config/qmd/dotagents.yml
-  dot_gemini/
-    config/
-      AGENTS.md.tmpl                  -> includes dot_agents/AGENTS.md
-      hooks.json.tmpl                 -> materializes to ~/.gemini/config/hooks.json (agy telemetry)
+  .chezmoi.toml.tmpl                        init config (prompts for `work` bool)
+  dot_agents/         -> ~/.agents/         canonical AGENTS.md, skills/, knowledge/, scripts/
+  dot_claude/         -> ~/.claude/         CLAUDE.md.tmpl, commands/, hooks/, settings.json.tmpl, symlinks
+  dot_codex/          -> ~/.codex/          AGENTS.md.tmpl, private_config.toml, hooks.json.tmpl
+  dot_gemini/config/  -> ~/.gemini/config/  AGENTS.md.tmpl, hooks.json.tmpl
+  dot_config/qmd/     -> ~/.config/qmd/     dotagents.yml.tmpl
 ```
 
-## Runtime Shape
+## Setup & Sync
 
-Shared assets live once under `~/.agents/`:
-
-```text
-~/.agents/skills/
-~/.agents/knowledge/
-~/.agents/scripts/
-```
-
-Claude compatibility is provided by symlinks:
-
-```text
-~/.claude/skills    -> ~/.agents/skills
-~/.claude/knowledge -> ~/.agents/knowledge
-~/.claude/scripts   -> ~/.agents/scripts
-```
-
-Codex reads skills directly from `~/.agents/skills` and its global instructions
-from `~/.codex/AGENTS.md`.
-
-## Applying
-
-All chezmoi commands for this repo use the dedicated config:
+All chezmoi commands target `~/.config/chezmoi/dotagents.toml`:
 
 ```bash
 alias ccm='chezmoi --config=$HOME/.config/chezmoi/dotagents.toml'
+ccm diff      # preview changes
+ccm apply     # sync ~/.agents/, ~/.claude/, ~/.codex/, ~/.gemini/, ~/.config/qmd/
+ccm status    # verify runtime state
 ```
 
-Then:
-
-- `ccm apply` syncs `~/.agents/`, `~/.claude/`, and `~/.codex/`.
-- `ccm diff` previews pending changes.
-- `ccm status` verifies runtime state.
-
-## Knowledge Management
-
-The shared knowledge base has two domain-scoped corpora:
-
-- `src/dot_agents/knowledge/code/` for software-engineering laws, style rules,
-  language guides, and workflow patterns.
-- `src/dot_agents/knowledge/write/` for prose craft, tone, structure, and
-  format rules.
-
-Each leaf is a markdown file with frontmatter:
-
-```yaml
----
-slug: <slug>
-categories: [<category>]
-priority: 1
-description: <one sentence>
-applies_when:
-  - <task context>
-related: []
----
-```
-
-Regenerate and validate MOCs with:
-
-```bash
-python3 src/dot_agents/scripts/gen_mocs.py --knowledge-dir src/dot_agents/knowledge/code
-python3 src/dot_agents/scripts/validate_kb.py --knowledge-dir src/dot_agents/knowledge/code
-```
-
-Use the same commands with `write` for the writing KB.
-
-### Local Search (`qmd`)
-
-The knowledge base uses a dedicated `qmd` index (`--index dotagents`, configured
-at `~/.config/qmd/dotagents.yml`) split into three non-overlapping collections
-so MOCs and unrelated language guides do not pollute searches:
-
-- `code` — language-agnostic engineering laws, UX, testing, design, and style leaves.
-- `languages` (`includeByDefault: false`) — per-language coding guides (fetched explicitly by language).
-- `write` — prose craft leaves.
-
-One-time setup on a machine (after `ccm apply`):
+One-time `qmd` setup on a new machine (after `ccm apply`):
 
 ```bash
 bun install -g @tobilu/qmd
 python3 ~/.agents/scripts/sync_qmd.py --register-mcp
 ```
 
-Codex picks up `[mcp_servers.qmd_kb]` automatically from `~/.codex/config.toml`.
-`--register-mcp` registers the matching `qmd_kb` server in both Claude Code
-(`~/.claude.json`) and Antigravity (`~/.gemini/config/mcp_config.json`).
+## Knowledge Base
 
-Check `qmd` adoption, MOC fallback rates, and leaf fetch stats with:
+`src/dot_agents/knowledge/` holds two corpora: `code/` (engineering laws, architecture, UX, testing, language guides) and `write/` (prose craft).
+
+Local search runs through `qmd` (`--index dotagents`) across three non-overlapping collections: `code`, `languages` (`includeByDefault: false`), and `write`. Excluding MOCs and language guides from the default `code` collection keeps search results sharp.
 
 ```bash
+# Regenerate MOCs and validate a corpus (code or write)
+python3 src/dot_agents/scripts/gen_mocs.py --knowledge-dir src/dot_agents/knowledge/code
+python3 src/dot_agents/scripts/validate_kb.py --knowledge-dir src/dot_agents/knowledge/code
+
+# Refresh the qmd template after adding a language guide or MOC
+python3 src/dot_agents/scripts/sync_qmd.py --write-template src/dot_config/qmd/dotagents.yml.tmpl
+
+# Inspect qmd adoption, MOC fallback rates, and leaf fetch counts
 python3 ~/.agents/scripts/kb_stats.py [--since YYYY-MM-DD]
 ```
-If you add a `languages`-category leaf or MOC, regenerate the template before committing:
 
-```bash
-python3 src/dot_agents/scripts/sync_qmd.py --write-template src/dot_config/qmd/dotagents.yml.tmpl
-```
+## Invariants
 
-## Compatibility Rules
-
-- Add shared skills to `src/dot_agents/skills/<name>/SKILL.md`.
-- Add shared knowledge to `src/dot_agents/knowledge/<domain>/`.
-- Add Claude-only slash commands to `src/dot_claude/commands/`.
-- Every Claude command must have a matching shared skill with the same name so
-  Codex has equivalent behavior.
-- Add Codex-only config to `src/dot_codex/`, not `src/dot_claude/`.
-- Run `python3 src/dot_agents/scripts/validate_dual_agent_repo.py` after
-  structural changes.
+- Put shared skills in `src/dot_agents/skills/<name>/SKILL.md` and knowledge leaves in `src/dot_agents/knowledge/<domain>/`.
+- Keep runtime-specific config in `src/dot_claude/`, `src/dot_codex/`, or `src/dot_gemini/`.
+- Pair every Claude slash command in `src/dot_claude/commands/` with a same-named shared skill so Codex and Gemini share the workflow.
+- Run `python3 src/dot_agents/scripts/validate_dual_agent_repo.py` after structural changes.
