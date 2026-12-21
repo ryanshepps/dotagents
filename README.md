@@ -1,6 +1,6 @@
 # dotagents
 
-Single-source [chezmoi](https://www.chezmoi.io/) configuration for Claude Code, Codex, and Gemini (Antigravity).
+Single-source [chezmoi](https://www.chezmoi.io/) configuration for Claude Code, Codex, and Antigravity.
 
 Shared instructions, skills, knowledge bases, and scripts live once in `~/.agents/`. Each runtime gets only the thin adapter it needs.
 
@@ -10,9 +10,9 @@ Shared instructions, skills, knowledge bases, and scripts live once in `~/.agent
 | :--- | :--- | :--- | :--- | :--- |
 | **Claude Code** | `~/.claude/CLAUDE.md` | Symlinks to `~/.agents/*` | `~/.claude/settings.json` | `~/.claude.json` (`--register-mcp`) |
 | **Codex** | `~/.codex/AGENTS.md` | Direct (`~/.agents/skills`) | `~/.codex/hooks.json` | `~/.codex/config.toml` (managed) |
-| **Gemini (Antigravity)** | `~/.gemini/config/AGENTS.md` | Direct (`~/.agents/skills`) | `~/.gemini/config/hooks.json` | `~/.gemini/config/mcp_config.json` (`--register-mcp`) |
+| **Antigravity** | `~/.gemini/config/AGENTS.md` | Direct (`~/.agents/skills`) | `~/.gemini/config/hooks.json` | `~/.gemini/config/mcp_config.json` (`--register-mcp`) |
 
-All three instruction files render from [`src/dot_agents/AGENTS.md`](src/dot_agents/AGENTS.md). Project-level repo rules live in [`CLAUDE.md`](CLAUDE.md) (Claude) and [`AGENTS.md`](AGENTS.md) (Codex and Gemini).
+All three instruction files render from [`src/dot_agents/AGENTS.md`](src/dot_agents/AGENTS.md). Project-level repo rules live in [`CLAUDE.md`](CLAUDE.md) (Claude) and [`AGENTS.md`](AGENTS.md) (Codex and Antigravity).
 
 ## Layout
 
@@ -66,5 +66,5 @@ python3 ~/.agents/scripts/kb_stats.py [--since YYYY-MM-DD]
 
 - Put shared skills in `src/dot_agents/skills/<name>/SKILL.md` and knowledge leaves in `src/dot_agents/knowledge/<domain>/`.
 - Keep runtime-specific config in `src/dot_claude/`, `src/dot_codex/`, or `src/dot_gemini/`.
-- Pair every Claude slash command in `src/dot_claude/commands/` with a same-named shared skill so Codex and Gemini share the workflow.
+- Pair every Claude slash command in `src/dot_claude/commands/` with a same-named shared skill so Codex and Antigravity share the workflow.
 - Run `python3 src/dot_agents/scripts/validate_dual_agent_repo.py` after structural changes.
